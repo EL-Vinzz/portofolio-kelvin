@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelvin · Portofolio</title>
+    <!-- Font Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 10% 20%, #0d2847 0%, #06122b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background bintang / partikel */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #4a8fc0, transparent),
+                radial-gradient(2px 2px at 40px 70px, #6bb4e6, transparent),
+                radial-gradient(2px 2px at 50px 160px, #3a7fb0, transparent),
+                radial-gradient(2px 2px at 90px 40px, #5a9fd0, transparent),
+                radial-gradient(2px 2px at 130px 80px, #7ac4f0, transparent),
+                radial-gradient(2px 2px at 160px 30px, #4a8fc0, transparent);
+            background-size: 200px 200px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ========== KARTU UTAMA ========== */
+        .card {
+            position: relative;
+            z-index: 1;
+            max-width: 920px;
+            width: 100%;
+            background: rgba(12, 40, 85, 0.60);
+            backdrop-filter: blur(16px) saturate(1.2);
+            -webkit-backdrop-filter: blur(16px) saturate(1.2);
+            border-radius: 3.5rem 1.2rem 3.5rem 1.2rem;
+            padding: 2.8rem 2.4rem;
+            box-shadow:
+                0 30px 60px -12px rgba(0, 10, 30, 0.8),
+                0 0 0 1px rgba(80, 170, 255, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(100, 190, 255, 0.12);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px) scale(1.003);
+            box-shadow:
+                0 40px 70px -14px rgba(0, 20, 60, 0.9),
+                0 0 0 1px rgba(80, 180, 255, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* ========== ANIMASI WELCOME ========== */
+        .welcome-wrapper {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .welcome-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(100, 190, 255, 0.4), rgba(160, 220, 255, 0.6), rgba(100, 190, 255, 0.4), transparent);
+            border-radius: 100%;
+        }
+
+        .animated-welcome {
+            display: inline-block;
+            font-size: clamp(2.6rem, 10vw, 4.6rem);
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #b8dfff, #e8f5ff, #7fc4ff, #b8dfff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 7s ease-in-out infinite, floatGlow 4s ease-in-out infinite;
+            text-shadow: 0 0 40px rgba(60, 160, 255, 0.2);
+            cursor: default;
+            position: relative;
+        }
+
+        .animated-welcome::before {
+            content: '✨ Welcome ✨';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #b8dfff, #e8f5ff, #7fc4ff, #b8dfff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: blur(20px);
+            opacity: 0.4;
+            animation: gradientShift 7s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .sub-welcome {
+            font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+            font-weight: 400;
+            color: #b8d8ff;
+            opacity: 0;
+            animation: fadeSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+            display: inline-block;
+            padding: 0 0.5rem 6px 0.5rem;
+            margin-top: 2px;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, transparent, rgba(80, 170, 255, 0.1), transparent);
+            border-radius: 100px;
+        }
+
+        /* ========== NAVIGASI TAB ========== */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin: 1.8rem 0 2rem 0;
+        }
+
+        .tab-btn {
+            background: rgba(16, 50, 100, 0.45);
+            border: 1px solid rgba(80, 170, 255, 0.15);
+            padding: 0.65rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #b8d8ff;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(6px);
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn i {
+            font-size: 1rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(30, 80, 180, 0.5);
+            border-color: rgba(100, 190, 255, 0.4);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 40, 120, 0.3);
+        }
+
+        .tab-btn:hover i {
+            opacity: 1;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(145deg, #1a6bc8, #0d3d7a);
+            border-color: rgba(120, 200, 255, 0.5);
+            color: #ffffff;
+            box-shadow: 0 8px 24px -4px rgba(0, 60, 180, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active i {
+            opacity: 1;
+        }
+
+        /* ========== KONTEN HALAMAN ========== */
+        .page {
+            display: none;
+            animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            margin-top: 0.3rem;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ========== HALAMAN 1 : PORTOFOLIO ========== */
+        .profile-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(80, 180, 255, 0.5);
+            box-shadow:
+                0 0 40px rgba(60, 150, 255, 0.25),
+                inset 0 0 40px rgba(60, 150, 255, 0.05);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.06) rotate(-2deg);
+            box-shadow: 0 0 60px rgba(60, 150, 255, 0.4), 0 0 120px rgba(60, 150, 255, 0.1);
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: conic-gradient(from 0deg, rgba(80, 180, 255, 0.3), rgba(160, 220, 255, 0.6), rgba(80, 180, 255, 0.3)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spinRing 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes spinRing {
+            to { transform: rotate(360deg); }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem 2rem;
+            background: rgba(8, 30, 70, 0.50);
+            padding: 1.2rem 2.2rem;
+            border-radius: 50px 12px 50px 12px;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(70, 160, 255, 0.10);
+            width: 100%;
+            max-width: 480px;
+            margin: 0.3rem 0;
+            transition: border-color 0.3s;
+        }
+
+        .info-grid:hover {
+            border-color: rgba(70, 160, 255, 0.25);
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .info-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.6;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #e6f2ff;
+            letter-spacing: 0.3px;
+        }
+
+        .skill-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            justify-content: center;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .skill-badge span {
+            background: rgba(20, 70, 160, 0.35);
+            padding: 0.4rem 1.4rem;
+            border-radius: 60px;
+            border: 1px solid rgba(80, 170, 255, 0.15);
+            font-weight: 600;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+            color: #c8e2ff;
+        }
+
+        .skill-badge span:hover {
+            background: rgba(30, 90, 200, 0.5);
+            border-color: rgba(100, 190, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 40, 120, 0.2);
+        }
+
+        .skill-label {
+            font-size: 0.8rem;
+            opacity: 0.5;
+            margin-top: 0.1rem;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* TOMBOL JELAJAH */
+        .btn-jelajah {
+            background: linear-gradient(145deg, #1a6bc8, #0d3d7a);
+            border: none;
+            padding: 0.8rem 2.8rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 24px rgba(0, 30, 80, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 0.6rem;
+            animation: bounceSoft 3s infinite ease-in-out;
+            letter-spacing: 0.8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-jelajah i {
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+        }
+
+        .btn-jelajah:hover {
+            transform: scale(1.06) translateY(-4px);
+            background: linear-gradient(145deg, #2a7de0, #1352a0);
+            box-shadow: 0 14px 32px -4px rgba(0, 50, 160, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            animation-play-state: paused;
+        }
+
+        .btn-jelajah:hover i {
+            transform: translateX(4px);
+        }
+
+        .btn-jelajah:active {
+            transform: scale(0.96);
+        }
+
+        /* ========== HALAMAN 2 : PRODUK ========== */
+        .section-title {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #b8d8ff;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1.2rem;
+            margin: 0.8rem 0 1rem;
+        }
+
+        .product-card {
+            background: rgba(8, 30, 70, 0.45);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(70, 160, 255, 0.10);
+            border-radius: 32px 10px 32px 10px;
+            padding: 1.6rem 1rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(60, 160, 255, 0.05), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(80, 180, 255, 0.3);
+            box-shadow: 0 16px 36px -8px rgba(0, 30, 80, 0.4);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #d6ecff;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: #7fc4ff;
+            margin: 0.3rem 0 0.9rem;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-beli {
+            background: linear-gradient(145deg, #1a6bc8, #0d3d7a);
+            border: none;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 16px rgba(0, 30, 80, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-beli i {
+            font-size: 0.85rem;
+        }
+
+        .btn-beli:hover {
+            background: linear-gradient(145deg, #2a7de0, #1352a0);
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 10px 24px -4px rgba(0, 50, 160, 0.4);
+        }
+
+        .product-note {
+            font-size: 0.75rem;
+            opacity: 0.4;
+            text-align: center;
+            margin-top: 0.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== HALAMAN 3 : PAYMENT ========== */
+        .payment-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .payment-item {
+            background: rgba(8, 30, 70, 0.45);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(70, 160, 255, 0.10);
+            border-radius: 44px 10px 44px 10px;
+            padding: 1rem 2rem;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .payment-item:hover {
+            border-color: rgba(80, 180, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 30, 80, 0.15);
+        }
+
+        .payment-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            opacity: 0.5;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .payment-value {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #d6ecff;
+            word-break: break-all;
+            letter-spacing: 0.5px;
+        }
+
+        .payment-name {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            margin-top: 2px;
+        }
+
+        /* ========== HALAMAN 4 : SOSIAL MEDIA ========== */
+        .social-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .social-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #b8d8ff;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 0.2rem;
+        }
+
+        .social-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            background: rgba(8, 30, 70, 0.45);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(70, 160, 255, 0.10);
+        }
+
+        .social-btn i {
+            font-size: 1.4rem;
+            width: 28px;
+            text-align: center;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 28px -4px rgba(0, 50, 160, 0.3);
+        }
+
+        .social-btn.telegram {
+            background: linear-gradient(145deg, #1a6bc8, #0d3d7a);
+            border-color: rgba(80, 180, 255, 0.2);
+        }
+
+        .social-btn.telegram:hover {
+            background: linear-gradient(145deg, #2a7de0, #1352a0);
+            border-color: rgba(80, 180, 255, 0.4);
+        }
+
+        .social-btn.instagram {
+            background: linear-gradient(145deg, #c13584, #833ab4);
+            border-color: rgba(200, 80, 180, 0.2);
+        }
+
+        .social-btn.instagram:hover {
+            background: linear-gradient(145deg, #d94a9a, #9b4bc0);
+            border-color: rgba(200, 80, 180, 0.4);
+        }
+
+        .social-btn.tiktok {
+            background: linear-gradient(145deg, #1a1a1a, #3a3a3a);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-btn.tiktok:hover {
+            background: linear-gradient(145deg, #2a2a2a, #4a4a4a);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .social-btn .btn-label {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== ANIMASI ========== */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes floatGlow {
+            0% {
+                transform: translateY(0px) scale(1);
+                text-shadow: 0 0 20px rgba(60, 160, 255, 0.15);
+            }
+            50% {
+                transform: translateY(-8px) scale(1.02);
+                text-shadow: 0 0 50px rgba(60, 160, 255, 0.3), 0 0 100px rgba(30, 100, 200, 0.1);
+            }
+            100% {
+                transform: translateY(0px) scale(1);
+                text-shadow: 0 0 20px rgba(60, 160, 255, 0.15);
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes bounceSoft {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 2.5rem 0.8rem 2.5rem 0.8rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 0.4rem;
+                padding: 1rem 1.2rem;
+                border-radius: 30px 8px 30px 8px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+
+            .tabs .tab-btn {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.8rem;
+                gap: 4px;
+            }
+
+            .tabs .tab-btn i {
+                font-size: 0.85rem;
+            }
+
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .btn-jelajah {
+                padding: 0.6rem 1.8rem;
+                font-size: 0.95rem;
+            }
+
+            .payment-item {
+                padding: 0.8rem 1.2rem;
+            }
+
+            .animated-welcome {
+                font-size: clamp(2.2rem, 9vw, 3.4rem);
+            }
+
+            .social-btn {
+                font-size: 0.9rem;
+                padding: 0.7rem 1.2rem;
+            }
+
+            .social-btn i {
+                font-size: 1.2rem;
+                width: 24px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs .tab-btn {
+                font-size: 0.7rem;
+                padding: 0.4rem 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+
+        <!-- ===== ANIMASI WELCOME ===== -->
+        <div class="welcome-wrapper">
+            <div class="animated-welcome">✨ Welcome ✨</div>
+            <div class="sub-welcome">Portofolio · Kelvin</div>
+        </div>
+
+        <!-- ===== TAB NAVIGASI ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-page="page1">
+                <i class="fas fa-user"></i> Profil
+            </button>
+            <button class="tab-btn" data-page="page2">
+                <i class="fas fa-store"></i> Produk
+            </button>
+            <button class="tab-btn" data-page="page3">
+                <i class="fas fa-credit-card"></i> Payment
+            </button>
+            <button class="tab-btn" data-page="page4">
+                <i class="fas fa-share-alt"></i> Sosmed
+            </button>
+        </div>
+
+        <!-- ===== HALAMAN 1 : PORTOFOLIO ===== -->
+        <div id="page1" class="page active">
+            <div class="profile-wrap">
+                <div class="avatar-wrapper">
+                    <img class="avatar" src="https://files.catbox.moe/dpv63b.jpg" alt="Foto Kelvin" />
+                    <div class="avatar-ring"></div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-user" style="opacity:0.5;margin-right:4px;"></i>Nama</span>
+                        <span class="info-value">Kelvin</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-calendar-alt" style="opacity:0.5;margin-right:4px;"></i>Umur</span>
+                        <span class="info-value">17 Tahun</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-graduation-cap" style="opacity:0.5;margin-right:4px;"></i>Kelas</span>
+                        <span class="info-value">3 SMA</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-school" style="opacity:0.5;margin-right:4px;"></i>Sekolah</span>
+                        <span class="info-value">SMA 1 JAMBLANG</span>
+                    </div>
+                </div>
+
+                <div class="skill-badge">
+                    <span><i class="fab fa-html5" style="margin-right:6px;color:#e34f26;"></i>HTML</span>
+                    <span><i class="fab fa-css3-alt" style="margin-right:6px;color:#264de4;"></i>CSS</span>
+                    <span><i class="fab fa-js" style="margin-right:6px;color:#f7df1e;"></i>JavaScript</span>
+                    <span><i class="fab fa-js" style="margin-right:6px;color:#f7df1e;"></i>Python</span>
+                    <span><i class="fab fa-js" style="margin-right:6px;color:#f7df1e;"></i>Php</span>
+                </div>
+                <div class="skill-label"># Skill</div>
+
+                <button class="btn-jelajah" onclick="goToPage('page2')">
+                    <i class="fas fa-rocket"></i> Jelajahi Produk
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== HALAMAN 2 : PRODUK ===== -->
+        <div id="page2" class="page">
+            <div class="section-title"><i class="fas fa-tag" style="opacity:0.6;margin-right:8px;"></i>Produk Unggulan</div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-name">Script Bug WhatsApp</div>
+                    <div class="product-price">Rp 10.000</div>
+                    <a class="btn-beli" href="https://t.me/vinzztzyprooool" target="_blank">
+                        <i class="fab fa-telegram-plane"></i> Beli
+                    </a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">APPS Bug WhatsApp</div>
+                    <div class="product-price">Rp 30.000</div>
+                    <a class="btn-beli" href="https://t.me/vinzztzyprooool" target="_blank">
+                        <i class="fab fa-telegram-plane"></i> Beli
+                    </a>
+                </div>
+                <div class="product-card">
+                    <div class="product-name">Partner Kelvin</div>
+                    <div class="product-price">Rp 20.000</div>
+                    <a class="btn-beli" href="https://t.me/vinzztzyprooool" target="_blank">
+                        <i class="fab fa-telegram-plane"></i> Beli
+                    </a>
+                </div>
+            </div>
+            <div class="product-note">Klik tombol beli untuk chat via Telegram</div>
+        </div>
+
+        <!-- ===== HALAMAN 3 : PAYMENT ===== -->
+        <div id="page3" class="page">
+            <div class="payment-wrap">
+                <div class="payment-item">
+                    <div class="payment-label"><i class="fas fa-wallet" style="margin-right:6px;"></i>Dana</div>
+                    <div class="payment-value">082166898546</div>
+                    <div class="payment-name">A/N SUP****-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HALAMAN 4 : SOSIAL MEDIA ===== -->
+        <div id="page4" class="page">
+            <div class="social-wrap">
+                <div class="social-title"><i class="fas fa-share-alt" style="opacity:0.6;margin-right:8px;"></i>Media Sosial</div>
+                <div class="social-grid">
+                    <a href="https://t.me/vinzztzyprooool" target="_blank" class="social-btn telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                        <span class="btn-label">Telegram</span>
+                        <span style="margin-left:auto;font-size:0.8rem;opacity:0.5;">@vinzztzyprooool</span>
+                    </a>
+                    <a href="https://www.instagram.com/vinn_vnvn" target="_blank" class="social-btn instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span class="btn-label">Instagram</span>
+                        <span style="margin-left:auto;font-size:0.8rem;opacity:0.5;">@vinn_vnvn</span>
+                    </a>
+                    <a href="https://www.tiktok.com/VinzzTyzz" target="_blank" class="social-btn tiktok">
+                        <i class="fab fa-tiktok"></i>
+                        <span class="btn-label">TikTok</span>
+                        <span style="margin-left:auto;font-size:0.8rem;opacity:0.5;">@VinzzTyzz</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const pages = {
+                page1: document.getElementById('page1'),
+                page2: document.getElementById('page2'),
+                page3: document.getElementById('page3'),
+                page4: document.getElementById('page4')
+            };
+
+            window.goToPage = function(pageId) {
+                Object.values(pages).forEach(p => p.classList.remove('active'));
+                if (pages[pageId]) pages[pageId].classList.add('active');
+
+                tabs.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.page === pageId) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                document.querySelector('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+
+            tabs.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const pageId = this.dataset.page;
+                    if (pageId) window.goToPage(pageId);
+                });
+            });
+
+            const hash = window.location.hash.replace('#', '');
+            if (hash && pages[hash]) {
+                window.goToPage(hash);
+            }
+        })();
+    </script>
+
+</body>
+</html>
